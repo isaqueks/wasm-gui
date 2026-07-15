@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>CloudDash — WASM UI</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: #fff; overflow: hidden; }
+    /* Canvas ocupa toda a viewport; pixels físicos definidos via width/height no host. */
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      background: #fff;
+      /* impede seleção/toque-para-zoom já que a UI é toda desenhada no WASM */
+      touch-action: none;
+      outline: none;
+      /* PIXEL-PERFECT: nunca transformar/escalar o canvas — o backing store é
+         mantido 1:1 com os device pixels pelo host (devicePixelContentBoxSize).
+         image-rendering: pixelated é o cinto de segurança: se algum reescalonamento
+         residual acontecer, que seja nearest-neighbor e não um blur bilinear. */
+      transform: none;
+      image-rendering: pixelated;
+    }
+    /* Texto de loading simples; o host o remove ao chamar fontsReady(). */
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 14px -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #797979;
+      background: #fff;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="app" tabindex="0"></canvas>
+  <div id="loading">Carregando…</div>
+  <script type="module" src="./host.js"></script>
+</body>
+</html>

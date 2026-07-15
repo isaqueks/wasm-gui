@@ -1,0 +1,22 @@
+{
+  "targets": {
+    "debug": {
+      "outFile": "www/app.wasm",
+      "textFile": "www/app.wat",
+      "sourceMap": true,
+      "debug": true,
+      "optimizeLevel": 0,
+      "shrinkLevel": 0
+    },
+    "release": {
+      "outFile": "www/app.wasm",
+      "optimizeLevel": 3,
+      "shrinkLevel": 1,
+      "converge": false,
+      "noAssert": true
+    }
+  },
+  "options": {
+    "runtime": "incremental"
+  }
+}
